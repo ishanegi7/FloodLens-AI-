@@ -1,0 +1,585 @@
+{
+  "inventory": {
+    "generated_at": "2026-12-23T16:24:50.190494+00:00",
+    "region_id": "assam_guwahati_pilot",
+    "region_name": "Brahmaputra Floodplain (Guwahati - Morigaon, Assam)",
+    "bbox_epsg4326": [
+      91.5,
+      26.05,
+      92.4,
+      26.45
+    ],
+    "event_id": "assam_2022_06",
+    "event_window_utc": {
+      "start": "2022-06-15T00:00:00Z",
+      "end": "2022-06-30T23:59:59Z"
+    },
+    "sources": [
+      {
+        "source": "copernicus_gfm",
+        "status": "partial",
+        "region_id": "assam_guwahati_pilot",
+        "event_id": "assam_2022_06",
+        "bbox_epsg4326": [
+          91.5,
+          26.05,
+          92.4,
+          26.45
+        ],
+        "output_dir": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06",
+        "acquisition_timestamp": "2026-12-23T16:20:59.074466+00:00",
+        "dataset_version": "GFM-STAC-v1",
+        "license": "Copernicus Full, Free and Open (attribution required)",
+        "files": [
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06\\ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3\\ensemble_flood_extent.tif",
+            "bytes": 188979,
+            "sha256": "a549cb3370067ff54d71284999c50f7b0ff5c29f518b32a512d7d8a0eb29c295",
+            "skipped": false,
+            "source_href": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/AS020M/2022/06/30/ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3.tif",
+            "width": 4639,
+            "height": 2322,
+            "crs": "EPSG:27703",
+            "dtype": "uint8",
+            "asset_key": "ensemble_flood_extent",
+            "item_id": "ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3",
+            "observation_datetime": "2022-06-30T23:47:19Z"
+          },
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06\\ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3\\exclusion_mask.tif",
+            "bytes": 694764,
+            "sha256": "c39bb09e93c1907763211224ff0687ab5a5281559b6b2e7327322d64c8ae98cf",
+            "skipped": false,
+            "source_href": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/AS020M/2022/06/30/EXCLUSION_LAYER_20220630T234719_VV_AS020M_E039N024T3.tif",
+            "width": 4639,
+            "height": 2322,
+            "crs": "EPSG:27703",
+            "dtype": "uint8",
+            "asset_key": "exclusion_mask",
+            "item_id": "ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3",
+            "observation_datetime": "2022-06-30T23:47:19Z"
+          },
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06\\ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3\\advisory_flags.tif",
+            "bytes": 41952,
+            "sha256": "e0893aae87becdca4370c043cb5d04a721f811ba2edd1e47ca92fe18698f64e1",
+            "skipped": false,
+            "source_href": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/AS020M/2022/06/30/ADVFLAG_20220630T234719_VV_AS020M_E039N024T3.tif",
+            "width": 4639,
+            "height": 2322,
+            "crs": "EPSG:27703",
+            "dtype": "uint8",
+            "asset_key": "advisory_flags",
+            "item_id": "ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3",
+            "observation_datetime": "2022-06-30T23:47:19Z"
+          }
+        ],
+        "metadata": {
+          "event_window": {
+            "start": "2022-06-15T00:00:00Z",
+            "end": "2022-06-30T23:59:59Z"
+          },
+          "items_found_total": 23,
+          "screened_valid_fractions": {
+            "ENSEMBLE_FLOOD_20220630T234744_VV_AS020M_E039N024T3": 0.0,
+            "ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3": 1.0
+          },
+          "selected_item_ids": [
+            "ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3"
+          ],
+          "selected_timestamps": [
+            "2022-06-30T23:47:19Z"
+          ]
+        },
+        "errors": [
+          "Failed clipping ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3/ensemble_likelihood: Read failed. See previous exception for details.",
+          "Failed clipping ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3/reference_water_mask: Read failed. See previous exception for details."
+        ]
+      },
+      {
+        "source": "nasa_gpm_imerg",
+        "status": "skipped_missing_credentials",
+        "region_id": "assam_guwahati_pilot",
+        "event_id": "assam_2022_06",
+        "bbox_epsg4326": [
+          91.5,
+          26.05,
+          92.4,
+          26.45
+        ],
+        "output_dir": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\nasa_gpm_imerg\\assam_guwahati_pilot\\assam_2022_06",
+        "acquisition_timestamp": "2026-12-23T16:24:36.461905+00:00",
+        "dataset_version": "GPM_3IMERGDF.v07",
+        "license": "NASA Earthdata Open Data (free registration required)",
+        "files": [],
+        "metadata": {
+          "collection": "GPM_3IMERGDF",
+          "version": "07",
+          "native_resolution_deg": 0.1,
+          "event_window": {
+            "start": "2022-06-15T00:00:00Z",
+            "end": "2022-06-30T23:59:59Z"
+          },
+          "granules_found": 10,
+          "granule_titles": [
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220615-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220616-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220617-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220618-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220619-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220620-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220621-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220622-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220623-S000000-E235959.V07B.nc4",
+            "GPM_3IMERGDF.07:3B-DAY.MS.MRG.3IMERG.20220624-S000000-E235959.V07B.nc4"
+          ],
+          "granule_time_ranges": [
+            {
+              "start": "2022-06-15T00:00:00.000Z",
+              "end": "2022-06-15T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-16T00:00:00.000Z",
+              "end": "2022-06-16T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-17T00:00:00.000Z",
+              "end": "2022-06-17T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-18T00:00:00.000Z",
+              "end": "2022-06-18T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-19T00:00:00.000Z",
+              "end": "2022-06-19T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-20T00:00:00.000Z",
+              "end": "2022-06-20T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-21T00:00:00.000Z",
+              "end": "2022-06-21T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-22T00:00:00.000Z",
+              "end": "2022-06-22T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-23T00:00:00.000Z",
+              "end": "2022-06-23T23:59:59.999Z"
+            },
+            {
+              "start": "2022-06-24T00:00:00.000Z",
+              "end": "2022-06-24T23:59:59.999Z"
+            }
+          ],
+          "auth_instructions": "Register free at https://urs.earthdata.nasa.gov/ and set EARTHDATA_TOKEN or EARTHDATA_USERNAME + EARTHDATA_PASSWORD in .env, then re-run ingestion."
+        },
+        "errors": []
+      },
+      {
+        "source": "copernicus_dem",
+        "status": "ok",
+        "region_id": "assam_guwahati_pilot",
+        "event_id": null,
+        "bbox_epsg4326": [
+          91.5,
+          26.05,
+          92.4,
+          26.45
+        ],
+        "output_dir": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_dem\\assam_guwahati_pilot",
+        "acquisition_timestamp": "2026-12-23T16:24:37.488284+00:00",
+        "dataset_version": "COP-DEM-GLO-30",
+        "license": "Copernicus Full, Free and Open (attribution required)",
+        "files": [
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_dem\\assam_guwahati_pilot\\Copernicus_DSM_COG_10_N26_00_E092_00_DEM_clipped.tif",
+            "bytes": 5772233,
+            "sha256": "e13a1effa755fa7f61adf8a9ad6b4a96685b86ff832b812ae5f7d7f908ca0767",
+            "skipped": true,
+            "source_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N26_00_E092_00_DEM.tif?st=2026-12-22T16%3A24%3A44Z&se=2026-12-23T17%3A09%3A44Z&sp=rl&sv=2025-01-05&sr=c&skoid=78b487b1-7b73-4cfe-85f8-c55ed242460d&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-12-23T16%3A24%3A15Z&ske=2026-12-30T16%3A23%3A15Z&sks=b&skv=2025-01-05&sig=j07SOm5ShWb5kR2XVh%2F%2B%2Bqy%2FtdNCxIDjcoSMOevDuwU%3D",
+            "item_id": "Copernicus_DSM_COG_10_N26_00_E092_00_DEM"
+          },
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_dem\\assam_guwahati_pilot\\Copernicus_DSM_COG_10_N26_00_E091_00_DEM_clipped.tif",
+            "bytes": 7822912,
+            "sha256": "bde83325933882098e78bf27fea415411bea52e36c63d95a6d0ef449b9bfeb73",
+            "skipped": true,
+            "source_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N26_00_E091_00_DEM.tif?st=2026-12-22T16%3A24%3A44Z&se=2026-12-23T17%3A09%3A44Z&sp=rl&sv=2025-01-05&sr=c&skoid=78b487b1-7b73-4cfe-85f8-c55ed242460d&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-12-23T16%3A24%3A15Z&ske=2026-12-30T16%3A23%3A15Z&sks=b&skv=2025-01-05&sig=j07SOm5ShWb5kR2XVh%2F%2B%2Bqy%2FtdNCxIDjcoSMOevDuwU%3D",
+            "item_id": "Copernicus_DSM_COG_10_N26_00_E091_00_DEM"
+          }
+        ],
+        "metadata": {
+          "surface_type": "DSM (Digital Surface Model; includes canopy/buildings)",
+          "tiles_found": 2,
+          "item_ids": [
+            "Copernicus_DSM_COG_10_N26_00_E092_00_DEM",
+            "Copernicus_DSM_COG_10_N26_00_E091_00_DEM"
+          ]
+        },
+        "errors": []
+      },
+      {
+        "source": "esa_worldcover",
+        "status": "ok",
+        "region_id": "assam_guwahati_pilot",
+        "event_id": null,
+        "bbox_epsg4326": [
+          91.5,
+          26.05,
+          92.4,
+          26.45
+        ],
+        "output_dir": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\esa_worldcover\\assam_guwahati_pilot",
+        "acquisition_timestamp": "2026-12-23T16:24:45.500099+00:00",
+        "dataset_version": "2021_v200",
+        "license": "CC-BY-4.0",
+        "files": [
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\esa_worldcover\\assam_guwahati_pilot\\ESA_WorldCover_10m_2021_v200_N24E090_clipped.tif",
+            "bytes": 2719204,
+            "sha256": "59a53f50ae3186993df383fea11f72e5deacf0cf55ee0faf6c1ff65bb2a04665",
+            "skipped": true,
+            "source_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E090_Map.tif?st=2026-12-22T16%3A24%3A47Z&se=2026-12-23T17%3A09%3A47Z&sp=rl&sv=2025-01-05&sr=c&skoid=78b487b1-7b73-4cfe-85f8-c55ed242460d&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-12-23T16%3A24%3A46Z&ske=2026-12-30T16%3A23%3A46Z&sks=b&skv=2025-01-05&sig=8UCGrBoHxkZTfCbWHol9d%2F4dtjUWGoA7BP3HG63%2FzXQ%3D",
+            "item_id": "ESA_WorldCover_10m_2021_v200_N24E090"
+          }
+        ],
+        "metadata": {
+          "epoch_year": "2021",
+          "class_legend": {
+            "10": "tree_cover",
+            "20": "shrubland",
+            "30": "grassland",
+            "40": "cropland",
+            "50": "built_up",
+            "60": "bare_sparse_vegetation",
+            "70": "snow_and_ice",
+            "80": "permanent_water_bodies",
+            "90": "herbaceous_wetland",
+            "95": "mangroves",
+            "100": "moss_and_lichen"
+          },
+          "caveat": "Static 2021 land cover; post-2021 urban growth is not reflected.",
+          "tiles_matched": 1,
+          "item_ids": [
+            "ESA_WorldCover_10m_2021_v200_N24E090"
+          ]
+        },
+        "errors": []
+      },
+      {
+        "source": "openstreetmap",
+        "status": "ok",
+        "region_id": "assam_guwahati_pilot",
+        "event_id": null,
+        "bbox_epsg4326": [
+          91.5,
+          26.05,
+          92.4,
+          26.45
+        ],
+        "output_dir": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot",
+        "acquisition_timestamp": "2026-12-23T16:24:49.918574+00:00",
+        "dataset_version": "overpass_snapshot",
+        "license": "ODbL 1.0 (attribution required)",
+        "files": [
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot\\roads.geojson",
+            "layer": "roads",
+            "feature_count": 1899,
+            "bytes": 1748214,
+            "sha256": "3722e11c30489f347c277b94d9ffaa762237fe9deae9c5f3babde8386bb5981f",
+            "skipped": true
+          },
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot\\waterways.geojson",
+            "layer": "waterways",
+            "feature_count": 182,
+            "bytes": 522382,
+            "sha256": "efa20c285add701dd4ccd197f3aaf4f9049357a59cc74091fc8d49c3aec13c05",
+            "skipped": true
+          },
+          {
+            "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot\\critical_amenities.geojson",
+            "layer": "critical_amenities",
+            "feature_count": 453,
+            "bytes": 167836,
+            "sha256": "04b0b5b486c0ff746ef332fe711993ab4649ad6031bf2a49c926a5e3b6924b80",
+            "skipped": true
+          }
+        ],
+        "metadata": {
+          "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0)",
+          "completeness_note": "OSM completeness varies sharply between urban Guwahati and rural floodplains; exposure counts represent mapped assets only, not a complete census.",
+          "feature_counts": {
+            "roads": 1899,
+            "waterways": 182,
+            "critical_amenities": 453
+          }
+        },
+        "errors": []
+      }
+    ]
+  },
+  "quality_checks": {
+    "copernicus_gfm": [
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06\\ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3\\ensemble_flood_extent.tif",
+        "valid": true,
+        "bytes": 188979,
+        "sha256": "a549cb3370067ff54d71284999c50f7b0ff5c29f518b32a512d7d8a0eb29c295",
+        "driver": "GTiff",
+        "crs": "EPSG:27703",
+        "width": 4639,
+        "height": 2322,
+        "band_count": 1,
+        "dtype": "uint8",
+        "nodata": 255.0,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "bounds": [
+          4085100.0,
+          2489340.0,
+          4177880.0,
+          2535780.0
+        ],
+        "stats": {
+          "valid_pixel_count": 10771758,
+          "invalid_pixel_count": 0,
+          "missing_fraction": 0.0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.09658247056794257,
+          "value_counts": {
+            "0": 9731395,
+            "1": 1040363
+          }
+        }
+      },
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06\\ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3\\exclusion_mask.tif",
+        "valid": true,
+        "bytes": 694764,
+        "sha256": "c39bb09e93c1907763211224ff0687ab5a5281559b6b2e7327322d64c8ae98cf",
+        "driver": "GTiff",
+        "crs": "EPSG:27703",
+        "width": 4639,
+        "height": 2322,
+        "band_count": 1,
+        "dtype": "uint8",
+        "nodata": 255.0,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "bounds": [
+          4085100.0,
+          2489340.0,
+          4177880.0,
+          2535780.0
+        ],
+        "stats": {
+          "valid_pixel_count": 10771758,
+          "invalid_pixel_count": 0,
+          "missing_fraction": 0.0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.43527203266170666,
+          "value_counts": {
+            "0": 6083113,
+            "1": 4688645
+          }
+        }
+      },
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_gfm\\assam_guwahati_pilot\\assam_2022_06\\ENSEMBLE_FLOOD_20220630T234719_VV_AS020M_E039N024T3\\advisory_flags.tif",
+        "valid": true,
+        "bytes": 41952,
+        "sha256": "e0893aae87becdca4370c043cb5d04a721f811ba2edd1e47ca92fe18698f64e1",
+        "driver": "GTiff",
+        "crs": "EPSG:27703",
+        "width": 4639,
+        "height": 2322,
+        "band_count": 1,
+        "dtype": "uint8",
+        "nodata": 255.0,
+        "resolution": [
+          20.0,
+          20.0
+        ],
+        "bounds": [
+          4085100.0,
+          2489340.0,
+          4177880.0,
+          2535780.0
+        ],
+        "stats": {
+          "valid_pixel_count": 10771758,
+          "invalid_pixel_count": 0,
+          "missing_fraction": 0.0,
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 0.7277966140717235,
+          "value_counts": {
+            "0": 5872607,
+            "1": 2277497,
+            "2": 2302810,
+            "3": 318844
+          }
+        }
+      }
+    ],
+    "nasa_gpm_imerg": [],
+    "copernicus_dem": [
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_dem\\assam_guwahati_pilot\\Copernicus_DSM_COG_10_N26_00_E092_00_DEM_clipped.tif",
+        "valid": true,
+        "bytes": 5772233,
+        "sha256": "e13a1effa755fa7f61adf8a9ad6b4a96685b86ff832b812ae5f7d7f908ca0767",
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "width": 1440,
+        "height": 1440,
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": null,
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          91.99986111111112,
+          26.05013888888889,
+          92.39986111111112,
+          26.450138888888887
+        ],
+        "stats": {
+          "valid_pixel_count": 2073600,
+          "invalid_pixel_count": 0,
+          "missing_fraction": 0.0,
+          "min": 40.72297668457031,
+          "max": 743.2709350585938,
+          "mean": 81.7462387084961
+        }
+      },
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\copernicus_dem\\assam_guwahati_pilot\\Copernicus_DSM_COG_10_N26_00_E091_00_DEM_clipped.tif",
+        "valid": true,
+        "bytes": 7822912,
+        "sha256": "bde83325933882098e78bf27fea415411bea52e36c63d95a6d0ef449b9bfeb73",
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "width": 1800,
+        "height": 1440,
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": null,
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          91.49986111111112,
+          26.05013888888889,
+          91.99986111111112,
+          26.450138888888887
+        ],
+        "stats": {
+          "valid_pixel_count": 2592000,
+          "invalid_pixel_count": 0,
+          "missing_fraction": 0.0,
+          "min": 39.01598358154297,
+          "max": 573.1655883789062,
+          "mean": 79.96137237548828
+        }
+      }
+    ],
+    "esa_worldcover": [
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\esa_worldcover\\assam_guwahati_pilot\\ESA_WorldCover_10m_2021_v200_N24E090_clipped.tif",
+        "valid": true,
+        "bytes": 2719204,
+        "sha256": "59a53f50ae3186993df383fea11f72e5deacf0cf55ee0faf6c1ff65bb2a04665",
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "width": 10800,
+        "height": 4800,
+        "band_count": 1,
+        "dtype": "uint8",
+        "nodata": 0.0,
+        "resolution": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "bounds": [
+          91.5,
+          26.05,
+          92.4,
+          26.45
+        ],
+        "stats": {
+          "valid_pixel_count": 51840000,
+          "invalid_pixel_count": 0,
+          "missing_fraction": 0.0,
+          "min": 10.0,
+          "max": 90.0,
+          "mean": 33.16889525462963,
+          "value_counts": {
+            "10": 20388088,
+            "20": 473,
+            "30": 1545601,
+            "40": 21033435,
+            "50": 2553225,
+            "60": 346621,
+            "80": 5810888,
+            "90": 161669
+          }
+        }
+      }
+    ],
+    "openstreetmap": [
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot\\roads.geojson",
+        "valid": true,
+        "bytes": 1748214,
+        "sha256": "3722e11c30489f347c277b94d9ffaa762237fe9deae9c5f3babde8386bb5981f",
+        "feature_count": 1899,
+        "invalid_geometry_count": 0,
+        "geometry_types": {
+          "LineString": 1899
+        },
+        "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0)"
+      },
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot\\waterways.geojson",
+        "valid": true,
+        "bytes": 522382,
+        "sha256": "efa20c285add701dd4ccd197f3aaf4f9049357a59cc74091fc8d49c3aec13c05",
+        "feature_count": 182,
+        "invalid_geometry_count": 0,
+        "geometry_types": {
+          "LineString": 182
+        },
+        "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0)"
+      },
+      {
+        "path": "C:\\Users\\negib\\Downloads\\floodlens.ai\\data\\raw\\openstreetmap\\assam_guwahati_pilot\\critical_amenities.geojson",
+        "valid": true,
+        "bytes": 167836,
+        "sha256": "04b0b5b486c0ff746ef332fe711993ab4649ad6031bf2a49c926a5e3b6924b80",
+        "feature_count": 453,
+        "invalid_geometry_count": 0,
+        "geometry_types": {
+          "Point": 393,
+          "Polygon": 60
+        },
+        "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+app:
+  name: "FloodLens AI"
+  version: "0.1.0"
+  phase: "phase_0_foundation"
+  description: "Spatiotemporal Flood Intelligence and Infrastructure Risk Prioritization System"
+  api_prefix: "/api/v1"
+  environment: "development"
+
+logging:
+  level: "INFO"
+  format: "json" # "json" or "text"
+  log_file: "reports/floodlens.log"
+
+reproducibility:
+  seed: 42
+  deterministic_torch: true
+
+paths:
+  data_raw: "data/raw"
+  data_interim: "data/interim"
+  data_processed: "data/processed"
+  data_sample: "data/sample"
+  artifacts_models: "artifacts/models"
+  reports: "reports"
+
+risk_thresholds:
+  # Configurable decision-support categories (NOT official emergency warnings)
+  low_max: 0.25
+  moderate_max: 0.50
+  high_max: 0.75
+  # > high_max => "very_high"
+
+prioritization:
+  # Heuristic score: R_i = (P_i ** w_prob) * (E_i ** w_exposure) * (S_i ** w_consequence)
+  # Default equal exponents => R_i = P_i * E_i * S_i
+  weights:
+    probability: 1.0
+    exposure: 1.0
+    consequence: 1.0
+  consequence_by_asset_type:
+    hospital: 1.0
+    primary_road: 0.85
+    bridge: 0.90
+    school: 0.80
+    secondary_road: 0.65
+    building: 0.60
+    residential_road: 0.45
+    default: 0.50

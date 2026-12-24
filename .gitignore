@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+.netrc
+
+# Data & Large Artifacts (keep .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/sample/*
+!data/sample/.gitkeep
+artifacts/models/*
+!artifacts/models/.gitkeep
+mlruns/
+mlartifacts/
+*.tif
+*.tiff
+*.nc
+*.nc4
+*.hdf
+*.h5
+*.hdf5
+*.osm.pbf
+*.parquet
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.ubj
+*.npy
+*.npz
+
+# Logs & Reports runtime output
+reports/*.log
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

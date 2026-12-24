@@ -1,0 +1,44 @@
+training:
+  seed: 42
+  target_column: "flood_label"
+  validity_mask_column: "label_valid"
+  group_columns:
+    event: "event_id"
+    region: "region_id"
+    tile: "spatial_block_id"
+
+  splits:
+    strategy: "chronological_and_spatial_block"
+    forbid_random_pixel_split: true
+    calibration_split_separate: true
+    test_touch_during_tuning: false
+
+  class_imbalance:
+    use_class_weights: true
+    primary_ranking_metric: "pr_auc"
+
+  patch_sampling:
+    patch_size: 64
+    stride: 32
+    min_valid_fraction: 0.25
+
+  deep_learning:
+    batch_size: 8
+    epochs: 30
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    early_stopping_patience: 7
+    mixed_precision: true # Automatically disabled on CPU
+    num_workers: 0 # Safe default on Windows; override on Colab/Linux
+    device: "auto" # "auto" -> cuda if available else cpu
+
+  calibration:
+    methods:
+      - "temperature_scaling"
+      - "isotonic_regression"
+    num_ece_bins: 10
+
+mlflow:
+  tracking_uri: "file:./mlruns" # Switch to http://mlflow:5000 in Docker Compose
+  experiment_name: "floodlens_ai"
+  require_explicit_promotion: true

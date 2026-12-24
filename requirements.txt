@@ -1,0 +1,50 @@
+# FloodLens AI — Phase 0 Core Dependencies (pinned to verified local Python 3.13 environment)
+# Later-phase libraries are intentionally commented out and installed when their phase begins.
+
+# --- Phase 0: Core, Config, API, Testing ---
+numpy==2.5.5
+pandas==2.3.2
+scipy==1.16.2
+PyYAML==6.0.3
+python-dotenv==1.2.4
+pydantic==2.14.1
+pydantic-settings==2.16.3
+requests==2.32.0
+httpx==0.28.0
+fastapi==0.115.0
+uvicorn==0.32.0
+pytest==9.1.1
+pytest-asyncio==1.4.0
+
+# --- Phase 1-2: Geospatial Ingestion & Preprocessing (installed in Phase 1) ---
+rasterio==1.5.2
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+xarray==2026.12.0
+pystac-client==0.9.1
+planetary-computer==1.0.0
+pandera==0.37.1
+h5netcdf==1.9.0
+# osmnx>=1.9.4
+# rioxarray>=0.17.0
+
+# --- Phase 3: Classical ML Baselines (already present in local env) ---
+scikit-learn==1.9.0
+xgboost==3.2.0
+joblib==1.5.2
+matplotlib==3.10.6
+seaborn==0.13.2
+# mlflow>=2.16.0
+
+# --- Phase 4: Deep Learning (PyTorch already present; CPU locally, GPU on Colab) ---
+torch==2.8.0
+
+# --- Phase 5: Graph Extension (optional; install only if GraphSAGE phase runs) ---
+# torch-geometric>=2.6.0
+
+# --- Phase 9: Database (PostgreSQL + PostGIS) ---
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
+# geoalchemy2>=0.15.0

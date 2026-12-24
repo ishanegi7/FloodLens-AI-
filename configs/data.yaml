@@ -1,0 +1,146 @@
+grid:
+  # Initial design choice: ~500 m analysis grid.
+  # Note: NASA GPM IMERG native resolution is ~0.1 deg (~10 km); resampling to 500 m
+  # does NOT create independent fine-scale rainfall observations.
+  target_resolution_m: 500
+  target_crs: "EPSG:32646" # UTM Zone 46N (appropriate for Assam / Sylhet pilot)
+  resampling:
+    continuous: "bilinear"
+    categorical: "nearest" # Never interpolate flood labels continuously
+    rainfall: "nearest" # Preserve coarse cell boundaries honestly
+
+study_regions:
+  assam_guwahati_pilot:
+    region_id: "assam_guwahati_pilot"
+    name: "Brahmaputra Floodplain (Guwahati - Morigaon, Assam)"
+    country: "India"
+    role: "pilot_primary"
+    # [min_lon, min_lat, max_lon, max_lat] in EPSG:4326
+    bbox: [91.50, 26.05, 92.40, 26.45]
+    crs_utm: "EPSG:32646"
+    description: >
+      Compact (~90 km x 45 km) Brahmaputra valley corridor containing dense urban
+      infrastructure (Guwahati), flood-prone rural floodplains (Morigaon/Kamrup),
+      wetlands, and adjacent elevated hills. Recurring monsoon flooding supports
+      chronological event-based splits.
+    candidate_events:
+      - event_id: "assam_2022_06"
+        label: "June 2022 Assam Monsoon Floods"
+        start: "2022-06-15T00:00:00Z"
+        end: "2022-06-30T23:59:59Z"
+        split_role: "train"
+      - event_id: "assam_2023_08"
+        label: "August 2023 Assam Monsoon Floods"
+        start: "2023-08-20T00:00:00Z"
+        end: "2023-09-05T23:59:59Z"
+        split_role: "val_or_calibration"
+      - event_id: "assam_2024_07"
+        label: "July 2024 Assam Monsoon Floods"
+        start: "2024-07-01T00:00:00Z"
+        end: "2024-07-15T23:59:59Z"
+        split_role: "test"
+
+  sylhet_secondary:
+    region_id: "sylhet_secondary"
+    name: "Sylhet Basin (Surma-Kushiyara, Bangladesh)"
+    country: "Bangladesh"
+    role: "geographic_holdout_future"
+    bbox: [91.60, 24.65, 92.25, 25.15]
+    crs_utm: "EPSG:32646"
+    description: >
+      Secondary haor/floodplain region reserved for out-of-region geographic
+      generalization testing after the Assam pilot pipeline is verified.
+    candidate_events:
+      - event_id: "sylhet_2022_06"
+        label: "June 2022 Sylhet Flash & Riverine Floods"
+        start: "2022-06-15T00:00:00Z"
+        end: "2022-06-28T23:59:59Z"
+        split_role: "geographic_test"
+
+sources:
+  copernicus_gfm:
+    name: "Copernicus Global Flood Monitoring (CEMS GFM)"
+    role: "flood_observations_target"
+    stac_url: "https://stac.eodc.eu/api/v1"
+    collection: "GFM"
+    assets:
+      flood_extent: "ensemble_flood_extent"
+      water_extent: "ensemble_water_extent"
+      likelihood: "ensemble_likelihood"
+      reference_water: "reference_water_mask"
+      exclusion_mask: "exclusion_mask"
+      advisory_flags: "advisory_flags"
+    auth_required: false
+    license: "Copernicus Full, Free and Open (attribution required)"
+    temporal_coverage: "2015-01-01 to present (Sentinel-1 backprocessed archive)"
+    native_resolution_m: 20
+
+  nasa_gpm_imerg:
+    name: "NASA GPM IMERG V07"
+    role: "precipitation_features"
+    cmr_url: "https://cmr.earthdata.nasa.gov/search/granules.json"
+    collections:
+      final_half_hourly: "GPM_3IMERGHH"
+      final_daily: "GPM_3IMERGDF"
+    version: "07"
+    auth_required: true
+    auth_env_vars: ["EARTHDATA_USERNAME", "EARTHDATA_PASSWORD"]
+    license: "NASA Earthdata Open Data (free registration required)"
+    native_resolution_deg: 0.1
+    native_resolution_approx_km: 10
+    latency_final_months: 3.5
+
+  copernicus_dem:
+    name: "Copernicus DEM GLO-30"
+    role: "terrain_features"
+    aws_s3_bucket: "copernicus-dem-30m"
+    https_base: "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com"
+    stac_alternative: "https://planetarycomputer.microsoft.com/api/stac/v1"
+    stac_collection: "cop-dem-glo-30"
+    auth_required: false
+    license: "Copernicus Full, Free and Open (attribution required)"
+    native_resolution_m: 30
+
+  esa_worldcover:
+    name: "ESA WorldCover 10m (2021 v200)"
+    role: "landcover_features"
+    aws_s3_bucket: "esa-worldcover"
+    https_base: "https://esa-worldcover.s3.eu-central-1.amazonaws.com"
+    version: "v200"
+    year: 2021
+    stac_alternative: "https://planetarycomputer.microsoft.com/api/stac/v1"
+    stac_collection: "esa-worldcover"
+    auth_required: false
+    license: "CC-BY-4.0"
+    native_resolution_m: 10
+
+  openstreetmap:
+    name: "OpenStreetMap (Overpass API / Geofabrik)"
+    role: "infrastructure_exposure"
+    overpass_url: "https://overpass-api.de/api/interpreter"
+    geofabrik_fallback: "https://download.geofabrik.de/asia/india/north-eastern-zone-latest.osm.pbf"
+    auth_required: false
+    license: "ODbL 1.0 (attribution required)"
+    timeout_seconds: 60
+
+features:
+  rainfall:
+    - "rainfall_24h"
+    - "rainfall_48h"
+    - "rainfall_72h"
+    - "rainfall_max_intensity"
+    - "rainfall_previous_event"
+  terrain:
+    - "elevation"
+    - "slope"
+    - "local_relief"
+    - "terrain_curvature"
+  landcover:
+    - "builtup_fraction"
+    - "vegetation_fraction"
+    - "water_fraction"
+    - "bare_land_fraction"
+  infrastructure_optional:
+    - "road_density"
+    - "building_density"
+    - "distance_to_waterway"

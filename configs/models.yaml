@@ -1,0 +1,61 @@
+models:
+  logistic_regression:
+    family: "classical_baseline"
+    enabled: true
+    params:
+      C: 1.0
+      max_iter: 1000
+      class_weight: "balanced"
+      random_state: 42
+
+  random_forest:
+    family: "classical_baseline"
+    enabled: true
+    params:
+      n_estimators: 200
+      max_depth: 12
+      min_samples_leaf: 5
+      class_weight: "balanced_subsample"
+      n_jobs: -1
+      random_state: 42
+
+  xgboost:
+    family: "classical_baseline"
+    enabled: true
+    params:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      eval_metric: "aucpr"
+      random_state: 42
+      # scale_pos_weight is computed dynamically from the training split
+
+  unet:
+    family: "deep_learning_spatial"
+    enabled: true
+    architecture:
+      base_channels: 16
+      depth: 3
+      dropout: 0.1
+    loss:
+      type: "masked_bce_dice"
+      bce_weight: 0.6
+      dice_weight: 0.4
+
+  cnn_gru:
+    family: "advanced_spatiotemporal"
+    enabled: false # Phase 5 extension (after U-Net baseline verified)
+    architecture:
+      encoder_channels: 16
+      gru_hidden_channels: 32
+      num_time_steps: 6
+
+  graphsage:
+    family: "advanced_graph"
+    enabled: false # Phase 5 optional extension
+    architecture:
+      hidden_channels: 32
+      num_layers: 2
+      dropout: 0.2
