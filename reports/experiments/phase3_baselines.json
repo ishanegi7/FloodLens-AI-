@@ -1,0 +1,1145 @@
+{
+  "generated_at": "2026-12-23T17:20:09.886792+00:00",
+  "dataset_version": "assam_guwahati_pilot_assam_2022_06_500m_v1",
+  "split_summary": {
+    "train_blocks": [
+      "assam_guwahati_pilot_b0_0",
+      "assam_guwahati_pilot_b0_1",
+      "assam_guwahati_pilot_b0_2",
+      "assam_guwahati_pilot_b1_0",
+      "assam_guwahati_pilot_b1_1"
+    ],
+    "val_blocks": [
+      "assam_guwahati_pilot_b1_2"
+    ],
+    "test_blocks": [
+      "assam_guwahati_pilot_b0_3",
+      "assam_guwahati_pilot_b1_3"
+    ],
+    "train_samples": 4296,
+    "val_samples": 1023,
+    "test_samples": 2247,
+    "test_positive_rate": 0.2781
+  },
+  "mlflow_logged": false,
+  "best_baseline": "random_forest",
+  "models": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "version": "logistic_regression_v1",
+      "family": "classical_baseline",
+      "created_at": "2026-12-23T17:19:57.674943+00:00",
+      "dataset_version": "assam_guwahati_pilot_assam_2022_06_500m_v1",
+      "region_id": "assam_guwahati_pilot",
+      "event_id": "assam_2022_06",
+      "observation_timestamp": "2022-06-30T23:47:19Z",
+      "seed": 42,
+      "features": [
+        "elevation",
+        "slope",
+        "local_relief",
+        "relative_elevation",
+        "terrain_curvature",
+        "builtup_fraction",
+        "vegetation_fraction",
+        "cropland_fraction",
+        "wetland_fraction",
+        "water_fraction",
+        "bare_land_fraction",
+        "road_density_km_per_km2",
+        "amenity_count_in_cell",
+        "distance_to_waterway_m"
+      ],
+      "hyperparameters": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "training_duration_sec": 0.009,
+      "val_selected_threshold": 0.61,
+      "splits": {
+        "strategy": "east_west_spatial_block_holdout",
+        "train_blocks": [
+          "assam_guwahati_pilot_b0_0",
+          "assam_guwahati_pilot_b0_1",
+          "assam_guwahati_pilot_b0_2",
+          "assam_guwahati_pilot_b1_0",
+          "assam_guwahati_pilot_b1_1"
+        ],
+        "val_blocks": [
+          "assam_guwahati_pilot_b1_2"
+        ],
+        "test_blocks": [
+          "assam_guwahati_pilot_b0_3",
+          "assam_guwahati_pilot_b1_3"
+        ],
+        "note": "Single-event spatial holdout only; chronological multi-event validation pending additional ingested events."
+      },
+      "cv_summary_train_val": {
+        "folds": 3,
+        "pr_auc_mean": 0.4276,
+        "pr_auc_std": 0.03695,
+        "roc_auc_mean": 0.79789,
+        "brier_mean": 0.19582
+      },
+      "val_metrics": {
+        "n_samples": 1023,
+        "positive_count": 295,
+        "positive_rate": 0.28837,
+        "threshold": 0.61,
+        "precision": 0.51142,
+        "recall": 0.75932,
+        "f1": 0.61119,
+        "iou": 0.44008,
+        "pr_auc": 0.59044,
+        "roc_auc": 0.80112,
+        "brier_score": 0.20633,
+        "ece": 0.19914,
+        "confusion_matrix": {
+          "tn": 514,
+          "fp": 214,
+          "fn": 71,
+          "tp": 224
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 149,
+            "mean_predicted_prob": 0.02927,
+            "observed_frequency": 0.00671
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 60,
+            "mean_predicted_prob": 0.15177,
+            "observed_frequency": 0.03333
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 55,
+            "mean_predicted_prob": 0.24417,
+            "observed_frequency": 0.05455
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 84,
+            "mean_predicted_prob": 0.34868,
+            "observed_frequency": 0.17857
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 98,
+            "mean_predicted_prob": 0.44835,
+            "observed_frequency": 0.15306
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 120,
+            "mean_predicted_prob": 0.55419,
+            "observed_frequency": 0.25833
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 175,
+            "mean_predicted_prob": 0.6529,
+            "observed_frequency": 0.37714
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 200,
+            "mean_predicted_prob": 0.75063,
+            "observed_frequency": 0.525
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 82,
+            "mean_predicted_prob": 0.8257,
+            "observed_frequency": 0.69512
+          }
+        ]
+      },
+      "test_metrics": {
+        "n_samples": 2247,
+        "positive_count": 625,
+        "positive_rate": 0.27815,
+        "threshold": 0.61,
+        "precision": 0.47819,
+        "recall": 0.456,
+        "f1": 0.46683,
+        "iou": 0.30449,
+        "pr_auc": 0.49815,
+        "roc_auc": 0.73168,
+        "brier_score": 0.2005,
+        "ece": 0.14224,
+        "confusion_matrix": {
+          "tn": 1311,
+          "fp": 311,
+          "fn": 340,
+          "tp": 285
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 278,
+            "mean_predicted_prob": 0.04578,
+            "observed_frequency": 0.02518
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 227,
+            "mean_predicted_prob": 0.14785,
+            "observed_frequency": 0.12775
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 236,
+            "mean_predicted_prob": 0.24958,
+            "observed_frequency": 0.16949
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 255,
+            "mean_predicted_prob": 0.35065,
+            "observed_frequency": 0.20392
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 264,
+            "mean_predicted_prob": 0.45047,
+            "observed_frequency": 0.26894
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 358,
+            "mean_predicted_prob": 0.55042,
+            "observed_frequency": 0.35475
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 353,
+            "mean_predicted_prob": 0.65047,
+            "observed_frequency": 0.39377
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 273,
+            "mean_predicted_prob": 0.73989,
+            "observed_frequency": 0.57875
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 3,
+            "mean_predicted_prob": 0.80751,
+            "observed_frequency": 0.66667
+          }
+        ]
+      },
+      "test_metrics_thr_0_5": {
+        "n_samples": 2247,
+        "positive_count": 625,
+        "positive_rate": 0.27815,
+        "threshold": 0.5,
+        "precision": 0.43161,
+        "recall": 0.6816,
+        "f1": 0.52854,
+        "iou": 0.35919,
+        "pr_auc": 0.49815,
+        "roc_auc": 0.73168,
+        "brier_score": 0.2005,
+        "ece": 0.14224,
+        "confusion_matrix": {
+          "tn": 1061,
+          "fp": 561,
+          "fn": 199,
+          "tp": 426
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 278,
+            "mean_predicted_prob": 0.04578,
+            "observed_frequency": 0.02518
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 227,
+            "mean_predicted_prob": 0.14785,
+            "observed_frequency": 0.12775
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 236,
+            "mean_predicted_prob": 0.24958,
+            "observed_frequency": 0.16949
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 255,
+            "mean_predicted_prob": 0.35065,
+            "observed_frequency": 0.20392
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 264,
+            "mean_predicted_prob": 0.45047,
+            "observed_frequency": 0.26894
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 358,
+            "mean_predicted_prob": 0.55042,
+            "observed_frequency": 0.35475
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 353,
+            "mean_predicted_prob": 0.65047,
+            "observed_frequency": 0.39377
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 273,
+            "mean_predicted_prob": 0.73989,
+            "observed_frequency": 0.57875
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 3,
+            "mean_predicted_prob": 0.80751,
+            "observed_frequency": 0.66667
+          }
+        ]
+      },
+      "feature_importance": {
+        "elevation": 0.25742,
+        "cropland_fraction": 0.17901,
+        "slope": 0.1326,
+        "terrain_curvature": 0.07813,
+        "local_relief": 0.06367,
+        "distance_to_waterway_m": 0.05443,
+        "amenity_count_in_cell": 0.05048,
+        "builtup_fraction": 0.0486,
+        "road_density_km_per_km2": 0.0345,
+        "water_fraction": 0.03019,
+        "vegetation_fraction": 0.0267,
+        "relative_elevation": 0.02485,
+        "bare_land_fraction": 0.01804,
+        "wetland_fraction": 0.00138
+      },
+      "prediction_raster": "C:\\Users\\negib\\Downloads\\floodlens.ai\\artifacts\\models\\logistic_regression_v1\\prediction_assam_2022_06.tif",
+      "calibrated": false
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "version": "random_forest_v1",
+      "family": "classical_baseline",
+      "created_at": "2026-12-23T17:20:01.748308+00:00",
+      "dataset_version": "assam_guwahati_pilot_assam_2022_06_500m_v1",
+      "region_id": "assam_guwahati_pilot",
+      "event_id": "assam_2022_06",
+      "observation_timestamp": "2022-06-30T23:47:19Z",
+      "seed": 42,
+      "features": [
+        "elevation",
+        "slope",
+        "local_relief",
+        "relative_elevation",
+        "terrain_curvature",
+        "builtup_fraction",
+        "vegetation_fraction",
+        "cropland_fraction",
+        "wetland_fraction",
+        "water_fraction",
+        "bare_land_fraction",
+        "road_density_km_per_km2",
+        "amenity_count_in_cell",
+        "distance_to_waterway_m"
+      ],
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced_subsample",
+        "n_jobs": -1,
+        "random_state": 42
+      },
+      "training_duration_sec": 0.621,
+      "val_selected_threshold": 0.44,
+      "splits": {
+        "strategy": "east_west_spatial_block_holdout",
+        "train_blocks": [
+          "assam_guwahati_pilot_b0_0",
+          "assam_guwahati_pilot_b0_1",
+          "assam_guwahati_pilot_b0_2",
+          "assam_guwahati_pilot_b1_0",
+          "assam_guwahati_pilot_b1_1"
+        ],
+        "val_blocks": [
+          "assam_guwahati_pilot_b1_2"
+        ],
+        "test_blocks": [
+          "assam_guwahati_pilot_b0_3",
+          "assam_guwahati_pilot_b1_3"
+        ],
+        "note": "Single-event spatial holdout only; chronological multi-event validation pending additional ingested events."
+      },
+      "cv_summary_train_val": {
+        "folds": 3,
+        "pr_auc_mean": 0.41488,
+        "pr_auc_std": 0.07391,
+        "roc_auc_mean": 0.80672,
+        "brier_mean": 0.14392
+      },
+      "val_metrics": {
+        "n_samples": 1023,
+        "positive_count": 295,
+        "positive_rate": 0.28837,
+        "threshold": 0.44,
+        "precision": 0.50312,
+        "recall": 0.82034,
+        "f1": 0.62371,
+        "iou": 0.45318,
+        "pr_auc": 0.52582,
+        "roc_auc": 0.79971,
+        "brier_score": 0.17695,
+        "ece": 0.12188,
+        "confusion_matrix": {
+          "tn": 489,
+          "fp": 239,
+          "fn": 53,
+          "tp": 242
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 176,
+            "mean_predicted_prob": 0.0494,
+            "observed_frequency": 0.02273
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 120,
+            "mean_predicted_prob": 0.14852,
+            "observed_frequency": 0.05833
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 97,
+            "mean_predicted_prob": 0.24853,
+            "observed_frequency": 0.10309
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 106,
+            "mean_predicted_prob": 0.34239,
+            "observed_frequency": 0.18868
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 106,
+            "mean_predicted_prob": 0.45056,
+            "observed_frequency": 0.36792
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 104,
+            "mean_predicted_prob": 0.54676,
+            "observed_frequency": 0.33654
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 136,
+            "mean_predicted_prob": 0.64936,
+            "observed_frequency": 0.58824
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 106,
+            "mean_predicted_prob": 0.74499,
+            "observed_frequency": 0.56604
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 67,
+            "mean_predicted_prob": 0.84057,
+            "observed_frequency": 0.58209
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 5,
+            "mean_predicted_prob": 0.90864,
+            "observed_frequency": 0.2
+          }
+        ]
+      },
+      "test_metrics": {
+        "n_samples": 2247,
+        "positive_count": 625,
+        "positive_rate": 0.27815,
+        "threshold": 0.44,
+        "precision": 0.53936,
+        "recall": 0.296,
+        "f1": 0.38223,
+        "iou": 0.23627,
+        "pr_auc": 0.51601,
+        "roc_auc": 0.70897,
+        "brier_score": 0.18049,
+        "ece": 0.07806,
+        "confusion_matrix": {
+          "tn": 1464,
+          "fp": 158,
+          "fn": 440,
+          "tp": 185
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 605,
+            "mean_predicted_prob": 0.05804,
+            "observed_frequency": 0.09917
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 612,
+            "mean_predicted_prob": 0.14742,
+            "observed_frequency": 0.25
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 395,
+            "mean_predicted_prob": 0.24497,
+            "observed_frequency": 0.33671
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 265,
+            "mean_predicted_prob": 0.34019,
+            "observed_frequency": 0.31698
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 86,
+            "mean_predicted_prob": 0.45498,
+            "observed_frequency": 0.2907
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 80,
+            "mean_predicted_prob": 0.5472,
+            "observed_frequency": 0.3875
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 96,
+            "mean_predicted_prob": 0.65364,
+            "observed_frequency": 0.52083
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 83,
+            "mean_predicted_prob": 0.74761,
+            "observed_frequency": 0.79518
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 22,
+            "mean_predicted_prob": 0.842,
+            "observed_frequency": 0.90909
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 3,
+            "mean_predicted_prob": 0.90518,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "test_metrics_thr_0_5": {
+        "n_samples": 2247,
+        "positive_count": 625,
+        "positive_rate": 0.27815,
+        "threshold": 0.5,
+        "precision": 0.59859,
+        "recall": 0.272,
+        "f1": 0.37404,
+        "iou": 0.23004,
+        "pr_auc": 0.51601,
+        "roc_auc": 0.70897,
+        "brier_score": 0.18049,
+        "ece": 0.07806,
+        "confusion_matrix": {
+          "tn": 1508,
+          "fp": 114,
+          "fn": 455,
+          "tp": 170
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 605,
+            "mean_predicted_prob": 0.05804,
+            "observed_frequency": 0.09917
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 612,
+            "mean_predicted_prob": 0.14742,
+            "observed_frequency": 0.25
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 395,
+            "mean_predicted_prob": 0.24497,
+            "observed_frequency": 0.33671
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 265,
+            "mean_predicted_prob": 0.34019,
+            "observed_frequency": 0.31698
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 86,
+            "mean_predicted_prob": 0.45498,
+            "observed_frequency": 0.2907
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 80,
+            "mean_predicted_prob": 0.5472,
+            "observed_frequency": 0.3875
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 96,
+            "mean_predicted_prob": 0.65364,
+            "observed_frequency": 0.52083
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 83,
+            "mean_predicted_prob": 0.74761,
+            "observed_frequency": 0.79518
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 22,
+            "mean_predicted_prob": 0.842,
+            "observed_frequency": 0.90909
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 3,
+            "mean_predicted_prob": 0.90518,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "feature_importance": {
+        "cropland_fraction": 0.22911,
+        "elevation": 0.16487,
+        "local_relief": 0.11037,
+        "builtup_fraction": 0.09685,
+        "vegetation_fraction": 0.0717,
+        "relative_elevation": 0.06608,
+        "distance_to_waterway_m": 0.0612,
+        "terrain_curvature": 0.05528,
+        "slope": 0.05506,
+        "road_density_km_per_km2": 0.03521,
+        "bare_land_fraction": 0.02466,
+        "water_fraction": 0.02199,
+        "wetland_fraction": 0.00763,
+        "amenity_count_in_cell": 0.0
+      },
+      "prediction_raster": "C:\\Users\\negib\\Downloads\\floodlens.ai\\artifacts\\models\\random_forest_v1\\prediction_assam_2022_06.tif",
+      "calibrated": false
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "version": "xgboost_v1",
+      "family": "classical_baseline",
+      "created_at": "2026-12-23T17:20:04.392769+00:00",
+      "dataset_version": "assam_guwahati_pilot_assam_2022_06_500m_v1",
+      "region_id": "assam_guwahati_pilot",
+      "event_id": "assam_2022_06",
+      "observation_timestamp": "2022-06-30T23:47:19Z",
+      "seed": 42,
+      "features": [
+        "elevation",
+        "slope",
+        "local_relief",
+        "relative_elevation",
+        "terrain_curvature",
+        "builtup_fraction",
+        "vegetation_fraction",
+        "cropland_fraction",
+        "wetland_fraction",
+        "water_fraction",
+        "bare_land_fraction",
+        "road_density_km_per_km2",
+        "amenity_count_in_cell",
+        "distance_to_waterway_m"
+      ],
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "eval_metric": "aucpr",
+        "random_state": 42
+      },
+      "training_duration_sec": 0.759,
+      "val_selected_threshold": 0.29,
+      "splits": {
+        "strategy": "east_west_spatial_block_holdout",
+        "train_blocks": [
+          "assam_guwahati_pilot_b0_0",
+          "assam_guwahati_pilot_b0_1",
+          "assam_guwahati_pilot_b0_2",
+          "assam_guwahati_pilot_b1_0",
+          "assam_guwahati_pilot_b1_1"
+        ],
+        "val_blocks": [
+          "assam_guwahati_pilot_b1_2"
+        ],
+        "test_blocks": [
+          "assam_guwahati_pilot_b0_3",
+          "assam_guwahati_pilot_b1_3"
+        ],
+        "note": "Single-event spatial holdout only; chronological multi-event validation pending additional ingested events."
+      },
+      "cv_summary_train_val": {
+        "folds": 3,
+        "pr_auc_mean": 0.37083,
+        "pr_auc_std": 0.0713,
+        "roc_auc_mean": 0.77608,
+        "brier_mean": 0.15889
+      },
+      "val_metrics": {
+        "n_samples": 1023,
+        "positive_count": 295,
+        "positive_rate": 0.28837,
+        "threshold": 0.29,
+        "precision": 0.46604,
+        "recall": 0.83729,
+        "f1": 0.59879,
+        "iou": 0.42734,
+        "pr_auc": 0.49186,
+        "roc_auc": 0.77484,
+        "brier_score": 0.1875,
+        "ece": 0.09878,
+        "confusion_matrix": {
+          "tn": 445,
+          "fp": 283,
+          "fn": 48,
+          "tp": 247
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 348,
+            "mean_predicted_prob": 0.02575,
+            "observed_frequency": 0.04023
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 73,
+            "mean_predicted_prob": 0.14524,
+            "observed_frequency": 0.21918
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 79,
+            "mean_predicted_prob": 0.25245,
+            "observed_frequency": 0.29114
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 70,
+            "mean_predicted_prob": 0.35568,
+            "observed_frequency": 0.32857
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 70,
+            "mean_predicted_prob": 0.44672,
+            "observed_frequency": 0.44286
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 104,
+            "mean_predicted_prob": 0.54917,
+            "observed_frequency": 0.33654
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 83,
+            "mean_predicted_prob": 0.65101,
+            "observed_frequency": 0.55422
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 85,
+            "mean_predicted_prob": 0.75265,
+            "observed_frequency": 0.58824
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 64,
+            "mean_predicted_prob": 0.85062,
+            "observed_frequency": 0.54688
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 47,
+            "mean_predicted_prob": 0.93254,
+            "observed_frequency": 0.46809
+          }
+        ]
+      },
+      "test_metrics": {
+        "n_samples": 2247,
+        "positive_count": 625,
+        "positive_rate": 0.27815,
+        "threshold": 0.29,
+        "precision": 0.47948,
+        "recall": 0.3552,
+        "f1": 0.40809,
+        "iou": 0.25635,
+        "pr_auc": 0.48519,
+        "roc_auc": 0.66481,
+        "brier_score": 0.20713,
+        "ece": 0.15182,
+        "confusion_matrix": {
+          "tn": 1381,
+          "fp": 241,
+          "fn": 403,
+          "tp": 222
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 1384,
+            "mean_predicted_prob": 0.02604,
+            "observed_frequency": 0.21026
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 247,
+            "mean_predicted_prob": 0.1476,
+            "observed_frequency": 0.27126
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 159,
+            "mean_predicted_prob": 0.2431,
+            "observed_frequency": 0.30189
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 101,
+            "mean_predicted_prob": 0.34865,
+            "observed_frequency": 0.29703
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 75,
+            "mean_predicted_prob": 0.44298,
+            "observed_frequency": 0.32
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 82,
+            "mean_predicted_prob": 0.5497,
+            "observed_frequency": 0.40244
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 56,
+            "mean_predicted_prob": 0.64501,
+            "observed_frequency": 0.51786
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 77,
+            "mean_predicted_prob": 0.74964,
+            "observed_frequency": 0.62338
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 57,
+            "mean_predicted_prob": 0.84738,
+            "observed_frequency": 0.80702
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 9,
+            "mean_predicted_prob": 0.92959,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "test_metrics_thr_0_5": {
+        "n_samples": 2247,
+        "positive_count": 625,
+        "positive_rate": 0.27815,
+        "threshold": 0.5,
+        "precision": 0.58719,
+        "recall": 0.264,
+        "f1": 0.36424,
+        "iou": 0.22267,
+        "pr_auc": 0.48519,
+        "roc_auc": 0.66481,
+        "brier_score": 0.20713,
+        "ece": 0.15182,
+        "confusion_matrix": {
+          "tn": 1506,
+          "fp": 116,
+          "fn": 460,
+          "tp": 165
+        },
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 1384,
+            "mean_predicted_prob": 0.02604,
+            "observed_frequency": 0.21026
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 247,
+            "mean_predicted_prob": 0.1476,
+            "observed_frequency": 0.27126
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 159,
+            "mean_predicted_prob": 0.2431,
+            "observed_frequency": 0.30189
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 101,
+            "mean_predicted_prob": 0.34865,
+            "observed_frequency": 0.29703
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 75,
+            "mean_predicted_prob": 0.44298,
+            "observed_frequency": 0.32
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 82,
+            "mean_predicted_prob": 0.5497,
+            "observed_frequency": 0.40244
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 56,
+            "mean_predicted_prob": 0.64501,
+            "observed_frequency": 0.51786
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 77,
+            "mean_predicted_prob": 0.74964,
+            "observed_frequency": 0.62338
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 57,
+            "mean_predicted_prob": 0.84738,
+            "observed_frequency": 0.80702
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 9,
+            "mean_predicted_prob": 0.92959,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "feature_importance": {
+        "cropland_fraction": 0.18249,
+        "elevation": 0.09393,
+        "road_density_km_per_km2": 0.08408,
+        "builtup_fraction": 0.07751,
+        "distance_to_waterway_m": 0.07437,
+        "relative_elevation": 0.06691,
+        "vegetation_fraction": 0.06583,
+        "water_fraction": 0.06208,
+        "local_relief": 0.06142,
+        "wetland_fraction": 0.06032,
+        "slope": 0.05923,
+        "terrain_curvature": 0.05891,
+        "bare_land_fraction": 0.05292,
+        "amenity_count_in_cell": 0.0
+      },
+      "prediction_raster": "C:\\Users\\negib\\Downloads\\floodlens.ai\\artifacts\\models\\xgboost_v1\\prediction_assam_2022_06.tif",
+      "calibrated": false
+    }
+  },
+  "ablation": {
+    "model_used": "random_forest",
+    "rows": [
+      {
+        "feature_group": "terrain_only",
+        "num_features": 5,
+        "features": [
+          "elevation",
+          "slope",
+          "local_relief",
+          "relative_elevation",
+          "terrain_curvature"
+        ],
+        "test_pr_auc": 0.42257,
+        "test_roc_auc": 0.67894,
+        "test_f1": 0.33333,
+        "test_iou": 0.2,
+        "test_brier": 0.19909,
+        "test_ece": 0.11106
+      },
+      {
+        "feature_group": "terrain_plus_landcover",
+        "num_features": 11,
+        "features": [
+          "elevation",
+          "slope",
+          "local_relief",
+          "relative_elevation",
+          "terrain_curvature",
+          "builtup_fraction",
+          "vegetation_fraction",
+          "cropland_fraction",
+          "wetland_fraction",
+          "water_fraction",
+          "bare_land_fraction"
+        ],
+        "test_pr_auc": 0.49747,
+        "test_roc_auc": 0.69986,
+        "test_f1": 0.37086,
+        "test_iou": 0.22764,
+        "test_brier": 0.18276,
+        "test_ece": 0.0866
+      },
+      {
+        "feature_group": "full_with_osm_context",
+        "num_features": 14,
+        "features": [
+          "elevation",
+          "slope",
+          "local_relief",
+          "relative_elevation",
+          "terrain_curvature",
+          "builtup_fraction",
+          "vegetation_fraction",
+          "cropland_fraction",
+          "wetland_fraction",
+          "water_fraction",
+          "bare_land_fraction",
+          "road_density_km_per_km2",
+          "amenity_count_in_cell",
+          "distance_to_waterway_m"
+        ],
+        "test_pr_auc": 0.51601,
+        "test_roc_auc": 0.70897,
+        "test_f1": 0.37404,
+        "test_iou": 0.23004,
+        "test_brier": 0.18049,
+        "test_ece": 0.07806
+      }
+    ]
+  }
+}
